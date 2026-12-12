@@ -1,0 +1,1 @@
+(()=>{try{if(localStorage.getItem('repblog:theme')==='dark')document.documentElement.dataset.rbTheme='dark';}catch(e){}})();
