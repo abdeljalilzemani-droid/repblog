@@ -2,3 +2,19 @@
 
 .level-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}.level-links a{padding:9px 12px;text-decoration:none}.document textarea,.document input{font:inherit;padding:10px;border:1px solid #a0b7af;border-radius:8px}.doc[hidden]{display:none!important}
 #profile-form{display:grid;gap:14px;max-width:520px}#profile-form label{display:grid;gap:5px;font-weight:bold}#profile-form input{width:100%;box-sizing:border-box}.answer-key{border-top:2px dashed #91a69d;margin-top:25px;padding-top:8px}.teacher-profile{border-bottom:1px solid #aaa;padding-bottom:8px}.filters #page-filter{flex:1;min-width:160px}@media print{body.student-print .answer-key{display:none!important}}
+
+/* RepBlog accessibility and document workspace refinement */
+.nav nav a:focus-visible,.doclink:focus-visible,.level-links a:focus-visible{outline:3px solid #af7927;outline-offset:3px}
+.doclink{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.tool{min-height:76px;transition:border-color .15s,background .15s}
+.tool:hover{border-color:#77a794;background:#f8fbf9}
+.filters select,.filters input,.editorbar button{min-height:44px}
+.editorbar{padding:12px;background:#edf3ee;border:1px solid var(--line);border-radius:12px}
+.editorbar button{flex:0 1 auto}
+#results progress{display:block;accent-color:#257e6c;height:14px;margin:-3px 0 14px}
+#results button{margin:12px 0}
+#calculate+.secondary{margin-inline-start:8px;margin-top:6px}
+@media(min-width:900px){.editorbar{position:sticky;top:8px;z-index:5;box-shadow:0 4px 14px #154b4210}}
+@media(max-width:600px){.filters>*{width:100%;min-width:0!important}.editorbar button{flex:1 1 45%;padding:8px;line-height:1.5}.sectionhead{align-items:start}.document{overflow-wrap:anywhere}.document td,.document th{min-width:40px}.nav nav a{min-height:40px;display:inline-flex;align-items:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{.document h2,.document h3{break-after:avoid}.document p{orphans:2;widows:2}.document thead{display:table-header-group}.answer-key{break-before:page}.document hr{border:0;border-top:1px solid #aaa}body.student-print .answer-key{display:none!important}}
