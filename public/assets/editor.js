@@ -22,8 +22,8 @@ const $=id=>document.getElementById(id);const doc=$('document'),original=doc.inn
   const dir=el=>el.closest('[dir]')?.getAttribute('dir')==='ltr'?'ltr':'rtl';
   function p(text,rtl=true,heading=false,bold=false){
     const align=heading?'center':rtl?'right':'left';
-    const runs=String(text).split(/\r?\n/).map((line,i)=>(i?'<w:r><w:br/></w:r>':'')+'<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>'+(rtl?'<w:rtl/>':'')+(heading||bold?'<w:b/><w:bCs/>':'')+'<w:sz w:val="'+(heading?30:24)+'"/><w:szCs w:val="'+(heading?30:24)+'"/></w:rPr><w:t xml:space="preserve">'+esc(line)+'</w:t></w:r>').join('');
-    return '<w:p><w:pPr>'+(rtl?'<w:bidi/>':'')+'<w:jc w:val="'+align+'"/><w:spacing w:after="120"/></w:pPr>'+runs+'</w:p>';
+    const runs=String(text).split(/\r?\n/).map((line,i)=>(i?'<w:r><w:br/></w:r>':'')+'<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>'+(heading||bold?'<w:b/><w:bCs/>':'')+'<w:sz w:val="'+(heading?30:24)+'"/><w:szCs w:val="'+(heading?30:24)+'"/>'+(rtl?'<w:rtl/>':'')+'</w:rPr><w:t xml:space="preserve">'+esc(line)+'</w:t></w:r>').join('');
+    return '<w:p><w:pPr>'+(rtl?'<w:bidi/>':'')+'<w:spacing w:after="120"/><w:jc w:val="'+align+'"/></w:pPr>'+runs+'</w:p>';
   }
   function blocks(el){
     let out='';
