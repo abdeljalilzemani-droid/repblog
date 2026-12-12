@@ -1,0 +1,15 @@
+{
+  "name": "modarres-maroc",
+  "compatibility_date": "2026-12-12",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [
+    {
+      "pattern": "repblog.com",
+      "custom_domain": true
+    }
+  ]
+}
