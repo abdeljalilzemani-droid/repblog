@@ -7,7 +7,6 @@
     .replace(/ى/g,'ي').replace(/ة/g,'ه').trim();
   const aliases = {
     exams:'فرض فروض امتحان امتحانات تقويم تقييم اختبار اختبارات controle controles examen examens evaluation',
-    timetables:'استعمال الزمن جدول الحصص emploi du temps horaire horaires',
     plans:'توزيع توازيع تخطيط سنوي مرحلي programmation progression',
     lessons:'جذاذة جذاذات درس دروس fiche fiches lecon',
     pioneer:'مدارس الريادة التعليم الصريح pionnier',
