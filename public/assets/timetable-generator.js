@@ -1,0 +1,12 @@
+(()=>{
+const $=id=>document.getElementById(id),form=$('time-generator'),doc=$('document');if(!form||!doc)return;
+const days=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+function timings(start,n,d,after,pause){let t=start,gap=null;const slots=[];for(let i=1;i<=n;i++){slots.push([t,t+d]);t+=d;if(i===after&&i<n&&pause>0){gap=[t,t+pause];t+=pause;}}return {slots,gap,end:t};}
+function node(tag,txt){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n;}
+form.addEventListener('submit',e=>{e.preventDefault();const n=Number($('time-slots').value),d=Number($('time-days').value),duration=Number($('time-duration').value),after=Number($('time-after').value),pause=Number($('time-break').value),time=$('time-start').value;if(!/^\d{2}:\d{2}$/.test(time))return;const [h,m]=time.split(':').map(Number);if(![5,6].includes(d)||!Number.isInteger(n)||n<3||n>8||!Number.isInteger(duration)||duration<15||duration>120||!Number.isInteger(pause)||pause<0||pause>120||!Number.isInteger(after)||after<0||after>7||h>23||m>59)return;
+const info=timings(h*60+m,n,duration,after,pause);if(info.end>1440){$('status').textContent='ينتهي الجدول بعد منتصف الليل؛ اختر مدة أقصر.';return;}if(!confirm('استبدال الجدول؟ احفظ تعديلاتك أولاً عند الحاجة.'))return;
+const frag=document.createDocumentFragment();frag.append(node('h2','استعمال الزمن الأسبوعي'),node('p','الأستاذ(ة): ................ المؤسسة: ................ القسم: ................ الموسم: 2026–2027'));
+const table=node('table'),thead=node('thead'),tr=node('tr');tr.append(node('th','اليوم'));info.slots.forEach(([a,b])=>{const th=node('th',fmt(a)+'–'+fmt(b));th.dir='ltr';tr.append(th);});thead.append(tr);table.append(thead);
+const tbody=node('tbody');for(const day of days.slice(0,d)){const row=node('tr');row.append(node('th',day));for(let i=0;i<n;i++)row.append(node('td',''));tbody.append(row);}table.append(tbody);frag.append(table,node('p',info.gap?'الاستراحة: '+info.gap.map(fmt).join('–'):'بدون استراحة مبرمجة.'),node('p','ملاحظات: ........................................'));doc.replaceChildren(frag);$('status').textContent='تم إنشاء الجدول. انقر داخل الخلايا لإدخال المواد.';doc.scrollIntoView({block:'start'});});
+})();
