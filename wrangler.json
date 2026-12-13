@@ -10,10 +10,6 @@
     {
       "pattern": "repblog.com",
       "custom_domain": true
-    },
-    {
-      "pattern": "www.repblog.com",
-      "custom_domain": true
     }
   ]
 }
