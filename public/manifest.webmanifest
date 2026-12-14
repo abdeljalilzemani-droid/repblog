@@ -1,0 +1,19 @@
+{
+  "name": "RepBlog | دروس وخطاطات مدارس الريادة",
+  "short_name": "RepBlog",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#154b42",
+  "background_color": "#154b42",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
